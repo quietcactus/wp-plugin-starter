@@ -1,0 +1,14 @@
+{
+  "name": "my-plugin",
+  "private": true,
+  "description": "Build tooling for the My Plugin WordPress plugin.",
+  "files": [
+    "my-plugin.php",
+    "readme.txt",
+    "LICENSE",
+    "includes"
+  ],
+  "scripts": {
+    "build": "node scripts/build-dist.js"
+  }
+}

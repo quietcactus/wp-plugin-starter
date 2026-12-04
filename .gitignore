@@ -1,0 +1,4 @@
+node_modules/
+
+# Build - published as a GitHub Release asset, not tracked
+dist/
