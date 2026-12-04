@@ -5,19 +5,19 @@ A minimal WordPress plugin skeleton with a dependency-free build that produces a
 ## Start a new plugin
 
 ```bash
-gh repo create your-github-user/acme-widgets --template quietcactus/wp-plugin-starter --public --clone
-cd acme-widgets
+gh repo create your-github-user/your-plugin-name --template quietcactus/wp-plugin-starter --public --clone
+cd your-plugin-name
 ```
 
 Then rename the placeholders. Every name below must change together, or the build refuses to run:
 
-| Placeholder          | Becomes (example)     | Where                                                        |
+| Placeholder          | Rename to             | Where                                                        |
 | -------------------- | --------------------- | ------------------------------------------------------------ |
-| `my-plugin`          | `acme-widgets`        | `package.json` `name` and `files`, the main file name, readme.txt install step |
-| `My Plugin`          | `Acme Widgets`        | Plugin header, readme.txt title, `package.json` description  |
-| `MY_PLUGIN_`         | `ACME_WIDGETS_`       | Constants in the main file                                   |
-| `My_Plugin`          | `Acme_Widgets`        | Class name and the `init` hook                               |
-| `class-my-plugin.php`| `class-acme-widgets.php` | `includes/` and the `require_once`                        |
+| `my-plugin`          | `your-plugin-name`    | `package.json` `name` and `files`, the main file name, readme.txt install step |
+| `My Plugin`          | `Your Plugin Name`    | Plugin header, readme.txt title, `package.json` description  |
+| `MY_PLUGIN_`         | `YOUR_PLUGIN_NAME_`   | Constants in the main file                                   |
+| `My_Plugin`          | `Your_Plugin_Name`    | Class name and the `init` hook                               |
+| `class-my-plugin.php`| `class-your-plugin-name.php` | `includes/` and the `require_once`                        |
 | `Your Name`, `your-github-user`, `your-wporg-username` | yours | Plugin header, readme.txt `Contributors` |
 
 Finally, replace this README with the plugin's own.
