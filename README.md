@@ -18,7 +18,7 @@ Then rename the placeholders. Every name below must change together, or the buil
 | `MY_PLUGIN_`         | `YOUR_PLUGIN_NAME_`   | Constants in the main file                                   |
 | `My_Plugin`          | `Your_Plugin_Name`    | Class name and the `init` hook                               |
 | `class-my-plugin.php`| `class-your-plugin-name.php` | `includes/` and the `require_once`                        |
-| `Your Name`, `your-github-user`, `your-wporg-username` | yours | Plugin header, readme.txt `Contributors` |
+| `Your Name`, `your-github-user`, `your-wporg-username` | yours | Plugin header (including `Update URI`), `MY_PLUGIN_UPDATE_URI`, readme.txt `Contributors` |
 
 Finally, replace this README with the plugin's own.
 
@@ -37,6 +37,21 @@ Only Node is needed, there is nothing to `npm install`. The build:
 - reads the zip back and fails unless every file is there under a single top-level `my-plugin/` directory with forward-slash paths. A flat zip, or one with backslash paths from Windows tooling, will not install correctly.
 
 Add a directory to `files` when you create one, such as `assets`. Ship `README.md` too if you want it in the zip.
+
+## Updates
+
+Installed copies update from this repo's GitHub releases, through the normal Plugins screen and the per-site auto-update toggle. `includes/class-my-plugin-updater.php` reads the tag that `releases/latest` redirects to (no GitHub API, so no rate limit), caches it for 12 hours, and offers `releases/download/<tag>/my-plugin.zip`. The "View details" links are hidden, so sites show no changelog or repo links.
+
+For that to work:
+
+- the repo is public;
+- the `Update URI` header and `MY_PLUGIN_UPDATE_URI` both hold the repo URL, exactly;
+- each release is tagged `vX.Y.Z` matching the header `Version` and has `my-plugin.zip` attached, which the `gh release create` line above does;
+- drafts and pre-releases are skipped, since `releases/latest` ignores them.
+
+Check: `php includes/tests/test-updater.php`.
+
+If the plugin goes to wordpress.org instead, delete the `Update URI` header, the constant, the updater file and its `require_once`.
 
 ## Keeping the build in sync
 
