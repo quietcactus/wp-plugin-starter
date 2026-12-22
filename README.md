@@ -26,7 +26,6 @@ Finally, replace this README with the plugin's own.
 
 ```bash
 npm run build
-gh release create "v$(npm run -s build -- --version)" dist/my-plugin.zip
 ```
 
 Only Node is needed, there is nothing to `npm install`. The build:
@@ -38,6 +37,15 @@ Only Node is needed, there is nothing to `npm install`. The build:
 
 Add a directory to `files` when you create one, such as `assets`. Ship `README.md` too if you want it in the zip.
 
+## Release
+
+1. Bump `Version`, `MY_PLUGIN_VERSION` and the readme.txt `Stable tag`, and merge to `main`.
+2. On an up-to-date `main`, run `npm run release`. Add `-- --dry-run` to build and check without publishing.
+
+The script builds the zip and creates the GitHub release with it attached, in the repo the `Update URI` header names. It runs on your machine with the `gh` CLI, logged in, so it needs no GitHub Actions. It refuses to publish from anything but a clean `main` that matches `origin/main`, to a repo that is not public, or a version that is already released.
+
+Sites with auto-updates on install a new release by themselves, so test the zip first.
+
 ## Updates
 
 Installed copies update from this repo's GitHub releases, through the normal Plugins screen and the per-site auto-update toggle. `includes/class-my-plugin-updater.php` reads the tag that `releases/latest` redirects to (no GitHub API, so no rate limit), caches it for 12 hours, and offers `releases/download/<tag>/my-plugin.zip`. The "View details" links are hidden, so sites show no changelog or repo links.
@@ -46,7 +54,7 @@ For that to work:
 
 - the repo is public;
 - the `Update URI` header and `MY_PLUGIN_UPDATE_URI` both hold the repo URL, exactly;
-- each release is tagged `vX.Y.Z` matching the header `Version` and has `my-plugin.zip` attached, which the `gh release create` line above does;
+- each release is tagged `vX.Y.Z` matching the header `Version` and has `my-plugin.zip` attached, which `npm run release` does;
 - drafts and pre-releases are skipped, since `releases/latest` ignores them.
 
 Check: `php includes/tests/test-updater.php`.
@@ -55,7 +63,7 @@ If the plugin goes to wordpress.org instead, delete the `Update URI` header, the
 
 ## Keeping the build in sync
 
-`scripts/build-dist.js` holds nothing plugin-specific, so it is the same file in every plugin made from this template. Fix bugs here, then copy the file over the plugin's copy. Do not edit a plugin's copy in place.
+`scripts/build-dist.js` and `scripts/release.js` hold nothing plugin-specific, so they are the same files in every plugin made from this template. Fix bugs here, then copy the files over the plugin's copies. Do not edit a plugin's copy in place.
 
 ## Listing media
 

@@ -9,6 +9,7 @@
     "includes"
   ],
   "scripts": {
-    "build": "node scripts/build-dist.js"
+    "build": "node scripts/build-dist.js",
+    "release": "node scripts/release.js"
   }
 }
