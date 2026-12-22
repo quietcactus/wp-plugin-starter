@@ -17,7 +17,7 @@
  * `zip` everywhere else.
  *
  * Run:   npm run build
- * Then:  gh release create "v$(npm run -s build -- --version)" dist/<name>.zip
+ * Then:  npm run release, which builds again and publishes the zip
  *
  * Keep this file identical in every plugin: fix it in wp-plugin-starter and
  * copy it over, rather than editing a copy.
